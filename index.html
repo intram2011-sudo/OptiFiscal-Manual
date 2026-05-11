@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptiFiscal — Manual de usuario</title>
+<style>
+  :root {
+    --color-primary: #1F4E78;
+    --color-secondary: #2E75B6;
+    --color-accent: #C00000;
+    --color-success: #548235;
+    --color-warning: #BF8F00;
+    --color-bg: #F5F7FA;
+    --color-input: #FFF2CC;
+    --color-good: #C6EFCE;
+    --color-bad: #FFC7CE;
+    --color-recom: #E2EFDA;
+    --color-border: #D9E1F2;
+    --color-text: #2C3E50;
+    --color-text-light: #555;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.65;
+    padding: 0;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    padding: 32px;
+    text-align: center;
+  }
+  .header h1 { font-size: 28px; margin-bottom: 6px; }
+  .header p { opacity: 0.95; font-size: 15px; }
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-top: 12px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  .toc {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .toc h2 {
+    color: var(--color-primary);
+    font-size: 16px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .toc ol {
+    padding-left: 24px;
+    columns: 2;
+    column-gap: 32px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+    font-size: 14px;
+    break-inside: avoid;
+  }
+  .toc a {
+    color: var(--color-secondary);
+    text-decoration: none;
+  }
+  .toc a:hover { text-decoration: underline; }
+
+  section {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  h2.section-title {
+    color: var(--color-primary);
+    font-size: 22px;
+    border-bottom: 3px solid var(--color-secondary);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    color: var(--color-primary);
+    font-size: 17px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+
+  h4 {
+    color: var(--color-secondary);
+    font-size: 15px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+
+  p { margin-bottom: 12px; font-size: 14.5px; }
+
+  ul, ol {
+    margin-bottom: 14px;
+    padding-left: 24px;
+  }
+  li { margin-bottom: 6px; font-size: 14px; }
+
+  .field-card {
+    background: #F9FAFC;
+    border-left: 4px solid var(--color-secondary);
+    border-radius: 5px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .field-card h4 {
+    color: var(--color-primary);
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  .field-card .badge-field {
+    display: inline-block;
+    background: var(--color-input);
+    color: var(--color-warning);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .example-box {
+    background: var(--color-recom);
+    border: 1px solid var(--color-success);
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .example-box .label {
+    font-weight: 700;
+    color: var(--color-success);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .warning-box {
+    background: #FEF6E3;
+    border-left: 4px solid var(--color-warning);
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .warning-box .label {
+    font-weight: 700;
+    color: var(--color-warning);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .danger-box {
+    background: #FEE;
+    border-left: 4px solid var(--color-accent);
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .danger-box .label {
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .info-box {
+    background: #E3F2FD;
+    border-left: 4px solid var(--color-secondary);
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .info-box .label {
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 14px 0;
+    background: white;
+  }
+  table th, table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  table th {
+    background: var(--color-border);
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table tr:hover { background: #FAFBFD; }
+
+  code {
+    background: #F0F2F5;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--color-primary);
+  }
+
+  .formula {
+    background: #F0F4F8;
+    border-left: 3px solid var(--color-primary);
+    padding: 10px 16px;
+    margin: 10px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--color-text);
+    white-space: pre-wrap;
+  }
+
+  .step-list {
+    counter-reset: step;
+    padding-left: 0;
+    list-style: none;
+  }
+  .step-list li {
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 14px;
+    counter-increment: step;
+  }
+  .step-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .print-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 18px;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 100;
+  }
+  .print-btn:hover { background: var(--color-secondary); }
+
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--color-text-light);
+    font-size: 12px;
+    border-top: 1px solid var(--color-border);
+    margin-top: 32px;
+  }
+
+  @media print {
+    body { background: white; }
+    .header { background: var(--color-primary) !important; -webkit-print-color-adjust: exact; }
+    .print-btn { display: none; }
+    section { box-shadow: none; page-break-inside: avoid; }
+    .toc ol { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+
+<div class="header">
+  <h1>OptiFiscal — Manual de usuario</h1>
+  <p>Guía paso a paso para cumplimentar los datos del cliente e interpretar los resultados del simulador</p>
+  <span class="badge">Versión 1.1 · Tipos IS 2026 oficiales AEAT</span>
+</div>
+
+<div class="container">
+
+<!-- ÍNDICE -->
+<div class="toc">
+  <h2>📑 Índice</h2>
+  <ol>
+    <li><a href="#intro">Introducción y propósito</a></li>
+    <li><a href="#empezar">Cómo empezar</a></li>
+    <li><a href="#datos">Datos del cliente — explicación campo a campo</a></li>
+    <li><a href="#resultados">Cómo interpretar los resultados</a></li>
+    <li><a href="#escenarios">Las 4 estructuras comparadas</a></li>
+    <li><a href="#reglas">Las 7 reglas legales</a></li>
+    <li><a href="#detalle">La pestaña de detalle</a></li>
+    <li><a href="#tipoefectivo">Qué es el tipo efectivo</a></li>
+    <li><a href="#presets">Casos predefinidos</a></li>
+    <li><a href="#preguntas">Preguntas frecuentes</a></li>
+    <li><a href="#aviso">Aviso legal y limitaciones</a></li>
+  </ol>
+</div>
+
+<!-- 1. INTRODUCCIÓN -->
+<section id="intro">
+  <h2 class="section-title">1. Introducción y propósito</h2>
+  <p><strong>OptiFiscal</strong> es una herramienta de simulación que calcula y compara el coste fiscal total de cuatro estructuras jurídico-fiscales (Persona Física, Sociedad con régimen elegido, Holding + Filial, Tipo General 25%) para ayudar a decidir cuál es la más eficiente para un caso concreto.</p>
+  
+  <p>La herramienta se basa en la normativa fiscal española vigente para el ejercicio 2026 (Ley 27/2014 LIS, Ley 35/2006 LIRPF, Ley 29/1987 LISD, Ley 19/1991 LIP, Ley 7/2024 y doctrina DGT 2024-2025).</p>
+
+  <div class="info-box">
+    <span class="label">A quién está dirigida</span>
+    Esta herramienta es para uso de asesores fiscales y clientes finales que quieran obtener una <strong>primera estimación orientativa</strong>. La recomendación final siempre debe ser refrendada por un profesional con conocimiento del caso completo.
+  </div>
+</section>
+
+<!-- 2. CÓMO EMPEZAR -->
+<section id="empezar">
+  <h2 class="section-title">2. Cómo empezar</h2>
+  <ol class="step-list">
+    <li><strong>Abre el simulador</strong> haciendo doble clic en el archivo <code>OptiFiscal_Web.html</code>. Se abrirá en tu navegador (Chrome, Firefox, Safari o Edge).</li>
+    <li><strong>Identifica las dos áreas</strong>: a la izquierda el panel de "Datos del cliente" (todos los campos editables en amarillo), a la derecha el panel de resultados con la recomendación y los 4 escenarios.</li>
+    <li><strong>Cumplimenta los 11 campos</strong> de izquierda a derecha siguiendo este manual.</li>
+    <li><strong>Observa los resultados</strong> en la parte derecha: se actualizan automáticamente cada vez que cambias un dato (no hay botón "Calcular").</li>
+    <li><strong>Explora las tres pestañas</strong> superiores: "Escenarios" (vista visual), "Reglas legales" (recomendaciones cualitativas) y "Detalle de cálculo" (trazabilidad completa).</li>
+  </ol>
+</section>
+
+<!-- 3. DATOS DEL CLIENTE -->
+<section id="datos">
+  <h2 class="section-title">3. Datos del cliente — explicación campo a campo</h2>
+
+  <p>Hay 11 campos a cumplimentar. Te explico cada uno: qué significa, dónde encontrar el dato y qué valor poner.</p>
+
+  <!-- Campo 1 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 1</span>
+    <h4>Rendimientos brutos anuales (€)</h4>
+    <p><strong>Qué es:</strong> el total de ingresos del cliente antes de deducir cualquier gasto.</p>
+    <p><strong>Dónde encontrarlo:</strong> facturación anual prevista, declaración del IRPF del año anterior (modelo 100, casilla de rendimientos íntegros) o declaración del IS (modelo 200, ingresos de explotación).</p>
+    <div class="example-box">
+      <span class="label">Ejemplo</span>
+      Un consultor autónomo factura 90.000 € al año a sus clientes → introduce <code>90000</code>.
+    </div>
+  </div>
+
+  <!-- Campo 2 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 2</span>
+    <h4>Gastos deducibles anuales (€)</h4>
+    <p><strong>Qué es:</strong> todos los gastos relacionados con la actividad que pueden minorar la base imponible (oficina, suministros, dietas, amortizaciones, cuotas profesionales, IBI, comunidad, seguros, etc.).</p>
+    <p><strong>Dónde encontrarlo:</strong> libro de gastos del autónomo, cuenta de pérdidas y ganancias de la sociedad.</p>
+    <div class="example-box">
+      <span class="label">Ejemplo</span>
+      El consultor anterior tiene gastos por 18.000 € (oficina, software, seguros, gestoría) → introduce <code>18000</code>.
+    </div>
+    <div class="warning-box">
+      <span class="label">⚠ Importante</span>
+      No incluyas aquí el coste del empleado a jornada completa si la actividad es arrendamiento. El simulador lo añade automáticamente (28.000 €) en los escenarios de sociedad.
+    </div>
+  </div>
+
+  <!-- Campo 3 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 3</span>
+    <h4>Comunidad Autónoma</h4>
+    <p><strong>Qué es:</strong> la CCAA de residencia fiscal del titular. Determina la escala del IRPF aplicable y las bonificaciones autonómicas en ISD si hay donación.</p>
+    <p><strong>Cómo elegir:</strong> selecciona la CCAA donde el cliente tiene su domicilio fiscal habitual (más de 183 días al año).</p>
+    <table>
+      <thead><tr><th>Opción</th><th>Cuándo elegirla</th></tr></thead>
+      <tbody>
+        <tr><td>Madrid</td><td>Mejor régimen para donación de empresa familiar (99% reducción + 99% bonificación)</td></tr>
+        <tr><td>Cataluña</td><td>Escala IRPF más alta de España; bonificación ISD escalonada (20%-99%)</td></tr>
+        <tr><td>Andalucía</td><td>99% reducción ISD con plazo más favorable (3 años de mantenimiento)</td></tr>
+        <tr><td>Comunidad Valenciana</td><td>99% bonificación hasta 1 M€ de base</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Campo 4 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 4</span>
+    <h4>Régimen del Impuesto sobre Sociedades (2026)</h4>
+    <p><strong>Qué es:</strong> el régimen específico de IS al que tributaría la sociedad. Tienes 6 opciones según el perfil del cliente:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Régimen</th>
+          <th>Hasta 50.000 €</th>
+          <th>Resto BI</th>
+          <th>Cuándo elegirlo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Micropyme</strong></td>
+          <td class="num">19%</td>
+          <td class="num">21%</td>
+          <td>INCN del ejercicio anterior &lt; 1.000.000 €. La opción más común.</td>
+        </tr>
+        <tr>
+          <td><strong>Entidad Reducida Dimensión</strong></td>
+          <td class="num">23%</td>
+          <td class="num">23%</td>
+          <td>INCN &lt; 10 M€. Empresas medianas que ya no son micropymes.</td>
+        </tr>
+        <tr>
+          <td><strong>Tipo general</strong></td>
+          <td class="num">25%</td>
+          <td class="num">25%</td>
+          <td>INCN ≥ 10 M€ o entidades sin régimen especial.</td>
+        </tr>
+        <tr>
+          <td><strong>Nueva Creación</strong></td>
+          <td class="num">15%</td>
+          <td class="num">15%</td>
+          <td>Sociedad creada que realiza actividad nueva. Solo los <strong>2 primeros ejercicios con BI positiva</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Empresa emergente</strong></td>
+          <td class="num">15%</td>
+          <td class="num">15%</td>
+          <td>Sociedad certificada por ENISA (Ley 28/2022). Hasta <strong>4 ejercicios</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Entidad patrimonial</strong></td>
+          <td class="num">25%</td>
+          <td class="num">25%</td>
+          <td>Más del 50% del activo no afecto a actividad (art. 5.2 LIS). Excluida de pymes y del art. 21 LIS.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="example-box">
+      <span class="label">Ejemplo</span>
+      Una empresa familiar que factura 800.000 € al año → <strong>Micropyme</strong>. Si factura 5 M€ → <strong>ERD</strong>. Si factura 15 M€ → <strong>Tipo general</strong>.
+    </div>
+    <div class="danger-box">
+      <span class="label">⚠ Cuidado con "Nueva Creación" y "Emergente"</span>
+      El tipo del 15% es temporal. Pasados los 2 (o 4) ejercicios, la sociedad volverá a su régimen ordinario según su INCN. La simulación reflejará el coste durante el período favorable.
+    </div>
+  </div>
+
+  <!-- Campo 5 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 5</span>
+    <h4>Tipo de actividad</h4>
+    <p><strong>Qué es:</strong> la naturaleza de la actividad económica del cliente. Determina si hay riesgo de patrimonialidad y si se debe imputar el coste de un empleado a jornada completa.</p>
+    <table>
+      <thead><tr><th>Opción</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Profesional / Servicios</strong></td><td>Sin coste adicional de empleado. Actividad económica reconocida sin requisitos formales.</td></tr>
+        <tr><td><strong>Arrendamiento inmobiliario</strong></td><td>El simulador añade automáticamente <strong>28.000 € de coste anual de empleado a JC</strong> (art. 27.2 LIRPF) para evitar la calificación como patrimonial.</td></tr>
+        <tr><td><strong>Industrial / Comercial</strong></td><td>Sin coste adicional. La actividad económica es evidente.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Campo 6 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 6</span>
+    <h4>¿Es vivienda habitual del inquilino?</h4>
+    <p><strong>Qué es:</strong> indica si el inmueble arrendado constituye la vivienda habitual del arrendatario. Solo aplica al escenario de Persona Física en actividad de arrendamiento.</p>
+    <p><strong>Efecto:</strong> si seleccionas "Sí", se aplica automáticamente la <strong>reducción del 50%</strong> sobre el rendimiento neto (art. 23.2 LIRPF).</p>
+    <div class="example-box">
+      <span class="label">Caso real</span>
+      Un propietario alquila un piso a una familia que lo usa como vivienda habitual. Rendimiento neto = 12.000 € → tras reducción 50%, tributa solo por 6.000 €. Esto puede hacer que la PF sea más eficiente que la sociedad patrimonial.
+    </div>
+    <div class="warning-box">
+      <span class="label">⚠ Solo en Persona Física</span>
+      Las sociedades patrimoniales <strong>no pueden aplicar esta reducción</strong>. Este es uno de los argumentos clave que hace que la PF sea óptima para alquiler de vivienda habitual.
+    </div>
+  </div>
+
+  <!-- Campo 7 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 7</span>
+    <h4>¿Pretende reinvertir los beneficios?</h4>
+    <p><strong>Qué es:</strong> indica si los beneficios se quedarán en la sociedad para reinversión (no se distribuyen como dividendos al socio).</p>
+    <p><strong>Efecto:</strong> si seleccionas "Sí", el simulador elimina la cuota IRPF de dividendos de los escenarios societarios (diferimiento).</p>
+    <div class="example-box">
+      <span class="label">Caso típico — "Sí"</span>
+      Empresa en crecimiento que reinvierte el 100% del beneficio en nuevas máquinas, contratación o I+D. El socio no necesita el dinero personalmente.
+    </div>
+    <div class="example-box">
+      <span class="label">Caso típico — "No"</span>
+      Profesional que vive de su actividad. Necesita repartir el beneficio anual como dividendo o nómina para sus gastos personales.
+    </div>
+    <div class="info-box">
+      <span class="label">💡 Regla del pulgar</span>
+      Si rendimiento neto &gt; 60.000 € <strong>Y</strong> reinviertes → la sociedad es siempre más eficiente. Si distribuyes íntegramente y el rendimiento es menor a 50.000 € → la PF suele ganar.
+    </div>
+  </div>
+
+  <!-- Campo 8 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 8</span>
+    <h4>Edad del titular (años)</h4>
+    <p><strong>Qué es:</strong> la edad del titular o propietario principal.</p>
+    <p><strong>Efecto:</strong> si el titular tiene <strong>65 años o más</strong> y además se ha marcado "relevo generacional", se activa una recomendación específica de donación con reducción ISD del 95%-99% (art. 20.6 LISD).</p>
+    <div class="example-box">
+      <span class="label">Ejemplo</span>
+      Propietario de empresa familiar de 68 años con dos hijos preparados para el relevo → el simulador recomendará automáticamente la donación inter vivos con reducción autonómica.
+    </div>
+  </div>
+
+  <!-- Campo 9 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 9</span>
+    <h4>¿Hay relevo generacional previsto?</h4>
+    <p><strong>Qué es:</strong> indica si existe intención de transmitir el negocio a la siguiente generación en un horizonte previsible.</p>
+    <p><strong>Efecto:</strong> activa diversas reglas: recomendación de holding para gobernanza, donación con bonificación autonómica, protocolo familiar, advertencia específica si la CCAA es Cataluña (bonificación escalonada menos favorable).</p>
+  </div>
+
+  <!-- Campo 10 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 10</span>
+    <h4>¿Hay BIN pendientes a aprovechar?</h4>
+    <p><strong>Qué es:</strong> indica si existen bases imponibles negativas (pérdidas fiscales) pendientes de compensación en alguna sociedad relacionada.</p>
+    <p><strong>Efecto:</strong> activa la recomendación de evaluar el régimen FEAC (fusiones, escisiones, aportaciones, canje de valores) del Cap. VII Tít. VII LIS, con la verificación del art. 84.2 LIS.</p>
+    <div class="warning-box">
+      <span class="label">⚠ Verificación necesaria</span>
+      Si hay BIN pendientes y se contempla una fusión, hay que comprobar:
+      <ol style="margin-top: 6px;">
+        <li>Que existe motivo económico válido (art. 89.2 LIS) — no basta el ahorro fiscal</li>
+        <li>Que las BIN no se reduzcan por la limitación intragrupo del art. 84.2</li>
+        <li>Que no haya habido deterioros fiscalmente deducidos previos (DT 16ª.7 LIS)</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Campo 11 -->
+  <div class="field-card">
+    <span class="badge-field">Campo 11</span>
+    <h4>Nº de socios actuales o previstos</h4>
+    <p><strong>Qué es:</strong> número de socios o futuros socios en la sociedad.</p>
+    <p><strong>Efecto:</strong> si hay más de 1 socio Y se recomienda la estructura de holding, se activa la recomendación de implementar un protocolo familiar y pacto de socios (RD 171/2007 + art. 1255 CC).</p>
+  </div>
+</section>
+
+<!-- 4. RESULTADOS -->
+<section id="resultados">
+  <h2 class="section-title">4. Cómo interpretar los resultados</h2>
+  <p>El panel de resultados está dividido en tres zonas:</p>
+
+  <h3>4.1. Tarjeta de "Estructura óptima recomendada" (parte superior verde)</h3>
+  <p>Es lo primero que se lee. Contiene:</p>
+  <ul>
+    <li><strong>Nombre de la estructura óptima</strong>: la que minimiza el coste fiscal total.</li>
+    <li><strong>Coste fiscal mínimo</strong>: cuánto pagaría el cliente eligiendo esa estructura.</li>
+    <li><strong>Coste fiscal peor</strong>: cuánto pagaría con la peor estructura, a modo de referencia.</li>
+    <li><strong>% Ahorro</strong>: porcentaje de ahorro obtenido pasando de la peor a la mejor estructura.</li>
+  </ul>
+
+  <div class="example-box">
+    <span class="label">Cómo leer un resultado</span>
+    "Estructura óptima: HOLDING + FILIAL · Coste mínimo: 14.595 € · Coste peor: 29.300 € · % Ahorro: 50,2%" significa que reorganizando la estructura, el cliente puede ahorrar la mitad de su factura fiscal actual.
+  </div>
+
+  <h3>4.2. Tarjetas de los 4 escenarios (pestaña Escenarios)</h3>
+  <p>Cuatro tarjetas comparativas con la misma información para cada estructura:</p>
+  <ul>
+    <li>Tarjeta <strong>verde con estrella ⭐</strong>: es la estructura óptima recomendada.</li>
+    <li>Tarjeta <strong>roja apagada</strong>: es la estructura peor (más cara).</li>
+    <li>Tarjetas blancas: están entre las dos.</li>
+  </ul>
+  <p>Cada tarjeta contiene:</p>
+  <table>
+    <thead><tr><th>Fila</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cuota IS/IRPF</strong></td><td>Lo que paga la sociedad o la persona física por su impuesto principal.</td></tr>
+      <tr><td><strong>IRPF dividendos</strong></td><td>Lo que paga adicionalmente el socio cuando recibe el beneficio como dividendo. 0 € si reinvierte.</td></tr>
+      <tr><td><strong>Tipo efectivo</strong></td><td>Porcentaje real sobre el rendimiento neto (ver sección 8).</td></tr>
+      <tr><td><strong>TOTAL</strong></td><td>Suma de cuota corporativa + IRPF dividendos. Es la métrica principal de comparación.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5. ESCENARIOS -->
+<section id="escenarios">
+  <h2 class="section-title">5. Las 4 estructuras comparadas</h2>
+
+  <div class="field-card">
+    <h4>5.1. Persona Física (PF)</h4>
+    <p>El cliente tributa todo en IRPF como rendimiento del trabajo, actividad económica o capital inmobiliario. Sin sociedad intermedia.</p>
+    <p><strong>Ventajas:</strong> sin coste de constitución, sin obligaciones de cuentas anuales, sin doble tributación (IS + IRPF).</p>
+    <p><strong>Inconvenientes:</strong> tipos marginales muy altos (hasta 50% en Cataluña), sin diferimiento posible, responsabilidad ilimitada.</p>
+    <p><strong>Cuándo es óptima:</strong> rendimientos &lt; 40.000-50.000 € o arrendamiento de vivienda habitual con reducción del 50%.</p>
+  </div>
+
+  <div class="field-card">
+    <h4>5.2. Sociedad con régimen elegido (el que marques en Campo 4)</h4>
+    <p>Sociedad operativa que tributa según el régimen seleccionado (micropyme, ERD, general, etc.) y, si reparte dividendos, el socio paga IRPF por la escala del ahorro (19%-30%).</p>
+    <p><strong>Ventajas:</strong> tipos más bajos en BI alta, separación patrimonial, posibilidad de reinvertir.</p>
+    <p><strong>Inconvenientes:</strong> doble tributación si se distribuyen dividendos, costes de constitución y mantenimiento.</p>
+    <p><strong>Cuándo es óptima:</strong> rendimientos &gt; 60.000 € con reinversión, o INCN bajo (micropyme con tipos 19%/21%).</p>
+  </div>
+
+  <div class="field-card">
+    <h4>5.3. Holding + Filial operativa</h4>
+    <p>Estructura de dos sociedades: la filial realiza la actividad y tributa al régimen elegido, después distribuye dividendos a la holding que tributa solo al 1,25% efectivo (5% de los dividendos × 25% IS) por la exención del art. 21 LIS.</p>
+    <p><strong>Ventajas:</strong> diferimiento máximo del IRPF, planificación sucesoria, reinversión sin coste fiscal adicional, exención del 95% en dividendos intragrupo.</p>
+    <p><strong>Inconvenientes:</strong> dos sociedades = doble coste de mantenimiento, mayor complejidad, requiere actividad real (no patrimonial).</p>
+    <p><strong>Cuándo es óptima:</strong> reinversión, relevo generacional previsto, varios socios, rendimientos altos.</p>
+  </div>
+
+  <div class="field-card">
+    <h4>5.4. Sociedad Tipo General (25%)</h4>
+    <p>Sociedad sin régimen especial: aplica el 25% sobre toda la base. Se incluye como referencia, no porque sea normalmente óptima.</p>
+    <p><strong>Cuándo aparece como recomendada:</strong> normalmente solo cuando los demás regímenes están bloqueados (entidad patrimonial, holding sin actividad real).</p>
+  </div>
+</section>
+
+<!-- 6. REGLAS -->
+<section id="reglas">
+  <h2 class="section-title">6. Las 7 reglas legales (pestaña "Reglas legales")</h2>
+  <p>Más allá del cálculo cuantitativo, el simulador aplica 7 reglas cualitativas que se activan según los datos introducidos. Cada regla mostrada incluye su <strong>fundamento normativo</strong> y aparece coloreada según su tipo:</p>
+
+  <table>
+    <thead>
+      <tr><th>Regla</th><th>Cuándo se activa</th><th>Acción recomendada</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Donación con reducción ISD</strong></td>
+        <td>Edad ≥ 65 + relevo previsto</td>
+        <td>Planificar donación inter vivos con bonificación 95%-99% autonómica</td>
+      </tr>
+      <tr>
+        <td><strong>Riesgo de patrimonialidad ⚠</strong></td>
+        <td>Tipo actividad = arrendamiento</td>
+        <td>Contratar empleado JC o externalizar gestión (DGT V0090-24)</td>
+      </tr>
+      <tr>
+        <td><strong>Régimen FEAC</strong></td>
+        <td>BIN pendientes = Sí</td>
+        <td>Evaluar fusión por absorción con verificación art. 84.2 LIS</td>
+      </tr>
+      <tr>
+        <td><strong>Holding óptima</strong></td>
+        <td>Reinversión = Sí</td>
+        <td>Estructurar holding con exención 95% art. 21 LIS</td>
+      </tr>
+      <tr>
+        <td><strong>Cataluña bonificación escalonada ⚠</strong></td>
+        <td>CCAA = Cataluña + relevo</td>
+        <td>Comparar coste fiscal con cambio de residencia a Madrid/AND/VAL</td>
+      </tr>
+      <tr>
+        <td><strong>Protocolo familiar</strong></td>
+        <td>&gt; 1 socio + holding óptima</td>
+        <td>Implementar protocolo familiar + pacto de socios</td>
+      </tr>
+      <tr>
+        <td><strong>Punto de cruce IRPF/IS</strong></td>
+        <td>Rendimiento &gt; 60.000 € + reinversión</td>
+        <td>La sociedad ya es más eficiente que la PF</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Reglas adicionales según régimen IS</h3>
+  <p>Si seleccionas "patrimonial" en el campo de régimen IS, aparecerá una advertencia roja sobre la exclusión del art. 21 LIS. Si seleccionas "nueva creación" o "emergente", aparece un recordatorio del límite temporal (2 o 4 ejercicios).</p>
+</section>
+
+<!-- 7. DETALLE -->
+<section id="detalle">
+  <h2 class="section-title">7. La pestaña "Detalle de cálculo"</h2>
+  <p>Esta pestaña ofrece <strong>trazabilidad completa</strong> de los cálculos. Es útil para:</p>
+  <ul>
+    <li>Auditar manualmente cada cifra del simulador.</li>
+    <li>Explicar al cliente paso a paso de dónde sale cada euro.</li>
+    <li>Documentar la metodología en un informe profesional.</li>
+  </ul>
+
+  <h4>Filas de la tabla</h4>
+  <table>
+    <thead><tr><th>Concepto</th><th>Qué muestra</th></tr></thead>
+    <tbody>
+      <tr><td>Rendimiento neto base</td><td>Ingresos − Gastos (común a todos los escenarios)</td></tr>
+      <tr><td>Base liquidable / BI</td><td>Base sobre la que se aplica el impuesto en cada escenario</td></tr>
+      <tr><td>Reducción vivienda (50%)</td><td>Importe descontado por art. 23.2 LIRPF (solo PF con arrendamiento de vivienda)</td></tr>
+      <tr><td>Coste empleado JC</td><td>28.000 € añadidos a los escenarios societarios si la actividad es arrendamiento</td></tr>
+      <tr><td>Cuota corporativa o IRPF</td><td>Cuota del impuesto principal por escenario</td></tr>
+      <tr><td>Cuota IRPF dividendos</td><td>Cuota adicional del socio al recibir el dividendo (0 si reinvierte)</td></tr>
+      <tr><td>COSTE FISCAL TOTAL</td><td>Suma de las dos anteriores — métrica principal</td></tr>
+      <tr><td>Tipo efectivo</td><td>CFT / Rendimiento neto en porcentaje</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Tabla de tipos IS 2026 oficiales AEAT</h4>
+  <p>Esta misma pestaña incluye al final una tabla de referencia con los 8 regímenes principales del IS vigentes para 2026 (con fundamento legal: Art. 29 y DT 44ª de la Ley 27/2014, modificada por Ley 7/2024). Útil para verificar que la información del simulador coincide con la fuente oficial.</p>
+</section>
+
+<!-- 8. TIPO EFECTIVO -->
+<section id="tipoefectivo">
+  <h2 class="section-title">8. Qué es el tipo efectivo (importante)</h2>
+  <p>El "tipo efectivo" que muestra el simulador <strong>no es el tipo legal</strong> (19%, 21%, 25%, etc.) sino la <strong>media ponderada real</strong> del impuesto sobre el rendimiento total. Se calcula así:</p>
+  <div class="formula">Tipo efectivo = Coste Fiscal Total / Rendimiento Neto</div>
+
+  <h4>Ejemplo aclaratorio</h4>
+  <p>Para una micropyme con BI = 72.000 € en 2026:</p>
+  <table>
+    <tbody>
+      <tr><td>Tramo 1: hasta 50.000 € × 19%</td><td class="num">9.500 €</td></tr>
+      <tr><td>Tramo 2: de 50.000 a 72.000 € × 21%</td><td class="num">4.620 €</td></tr>
+      <tr><td><strong>Cuota total</strong></td><td class="num"><strong>14.120 €</strong></td></tr>
+      <tr><td><strong>Tipo efectivo (14.120 / 72.000)</strong></td><td class="num"><strong>19,61%</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="info-box">
+    <span class="label">💡 Por qué es útil</span>
+    El tipo efectivo permite <strong>comparar directamente</strong> regímenes con escala progresiva (IRPF, micropyme con dos tramos) con regímenes de tipo único (general 25%, ERD 23%). Sin él, los porcentajes nominales no son directamente comparables.
+  </div>
+
+  <p>Conclusiones prácticas según el rango del tipo efectivo:</p>
+  <ul>
+    <li><strong>Por debajo del 20%</strong>: estructura muy eficiente.</li>
+    <li><strong>20%-30%</strong>: estructura razonable.</li>
+    <li><strong>30%-40%</strong>: hay margen de optimización (probablemente PF con rendimientos altos sin reducciones).</li>
+    <li><strong>Por encima del 40%</strong>: estructura subóptima — el simulador debería estar recomendando otra.</li>
+  </ul>
+</section>
+
+<!-- 9. PRESETS -->
+<section id="presets">
+  <h2 class="section-title">9. Casos predefinidos (botones superiores)</h2>
+  <p>El simulador incluye 5 casos predefinidos accesibles con un clic. Sirven tanto para demostraciones como para encontrar patrones rápidos:</p>
+
+  <table>
+    <thead>
+      <tr><th>Botón</th><th>Perfil</th><th>Lo que ilustra</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Por defecto</strong></td>
+        <td>Profesional Cataluña, 90.000 € sin reinversión</td>
+        <td>Caso de prueba inicial — muestra que PF puede ser óptima si no reinviertes</td>
+      </tr>
+      <tr>
+        <td><strong>Profesional IT</strong></td>
+        <td>Consultor IT, 90.000 €, reinvierte 50%</td>
+        <td>Cómo la reinversión cambia totalmente la recomendación hacia holding</td>
+      </tr>
+      <tr>
+        <td><strong>Patrimonio inmobiliario</strong></td>
+        <td>8 viviendas Madrid, 144.000 €, vivienda habitual</td>
+        <td>El gran impacto de la reducción del 50% para vivienda habitual</td>
+      </tr>
+      <tr>
+        <td><strong>Empresa familiar</strong></td>
+        <td>300.000 €, padre 68 años, relevo, ERD</td>
+        <td>Activación de la recomendación de donación con reducción ISD</td>
+      </tr>
+      <tr>
+        <td><strong>Grupo en crisis</strong></td>
+        <td>800.000 €, BIN pendientes, general</td>
+        <td>Recomendación del régimen FEAC para aprovechar BIN</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 10. PREGUNTAS FRECUENTES -->
+<section id="preguntas">
+  <h2 class="section-title">10. Preguntas frecuentes</h2>
+
+  <h3>¿Por qué el tipo efectivo no es exactamente 19% o 21%?</h3>
+  <p>Porque es una <strong>media ponderada</strong> de los dos tramos de la micropyme. Ver sección 8 para la explicación detallada.</p>
+
+  <h3>¿Por qué a veces la PF es mejor que la sociedad?</h3>
+  <p>Tres motivos típicos:</p>
+  <ul>
+    <li>Reducción del 50% por arrendamiento de vivienda habitual (no aplica a sociedades)</li>
+    <li>Rendimientos bajos (&lt; 30.000 €) donde la escala progresiva del IRPF es muy suave</li>
+    <li>Distribución íntegra de beneficios (la doble tributación IS + IRPF dividendos supera al IRPF directo)</li>
+  </ul>
+
+  <h3>¿Por qué cambia tanto el resultado al marcar "reinvertir"?</h3>
+  <p>Porque elimina la cuota de IRPF sobre dividendos en los 3 escenarios societarios. Es el mayor diferenciador entre estructuras: reinvertir = ganancia para la sociedad / no reinvertir = ventaja para la PF.</p>
+
+  <h3>¿Los resultados son exactos?</h3>
+  <p>Los cálculos son matemáticamente exactos según los tipos legales vigentes. Sin embargo, son <strong>orientativos</strong> porque no recogen:</p>
+  <ul>
+    <li>Mínimo personal y familiar del IRPF</li>
+    <li>Reducciones por aportaciones a planes de pensiones</li>
+    <li>Cotizaciones a la Seguridad Social del autónomo</li>
+    <li>Coste de constitución y mantenimiento de la sociedad</li>
+    <li>Particularidades sectoriales o sucesorias específicas del caso</li>
+  </ul>
+
+  <h3>¿Puedo modificar el coste del empleado (28.000 €)?</h3>
+  <p>En la versión actual, no. Es un valor fijado como referencia razonable de salario bruto + Seguridad Social empresa para un empleado con jornada completa básica. Próximamente se hará configurable.</p>
+
+  <h3>¿Cómo guardo o comparto los resultados?</h3>
+  <p>Pulsa el botón "🖨 Imprimir / PDF" en la esquina superior derecha. Guarda como PDF para archivar el informe del cliente.</p>
+</section>
+
+<!-- 11. AVISO LEGAL -->
+<section id="aviso">
+  <h2 class="section-title">11. Aviso legal y limitaciones</h2>
+
+  <div class="danger-box">
+    <span class="label">⚠ Carácter orientativo</span>
+    Esta herramienta tiene <strong>carácter exclusivamente orientativo</strong>. No constituye asesoramiento fiscal personalizado. Las decisiones tributarias del cliente deben siempre ser refrendadas por un profesional colegiado con conocimiento completo del caso.
+  </div>
+
+  <h3>Limitaciones técnicas</h3>
+  <ul>
+    <li>El simulador asume cumplimiento de todos los requisitos formales del régimen elegido (INCN, antigüedad, etc.).</li>
+    <li>No verifica si la estructura recomendada es jurídicamente viable en cada caso particular.</li>
+    <li>No considera convenios de doble imposición ni la fiscalidad internacional.</li>
+    <li>No incluye el ITP/AJD ni el IVA, aplicables en muchas reorganizaciones.</li>
+    <li>Los tipos del IS aplicados son los oficiales para el ejercicio 2026; pueden cambiar en ejercicios posteriores.</li>
+  </ul>
+
+  <h3>Normativa aplicada</h3>
+  <ul>
+    <li>Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades (con la modificación de la Ley 7/2024)</li>
+    <li>Ley 35/2006, de 28 de noviembre, del IRPF</li>
+    <li>Ley 29/1987, de 18 de diciembre, del ISD</li>
+    <li>Ley 19/1991, de 6 de junio, del Impuesto sobre el Patrimonio</li>
+    <li>Normativa autonómica de Madrid, Cataluña, Andalucía y Comunidad Valenciana</li>
+    <li>Doctrina de la DGT y jurisprudencia del TS y TEAC 2024-2025</li>
+  </ul>
+
+  <h3>Política de datos</h3>
+  <p>El simulador <strong>no envía datos a ningún servidor</strong>. Todo se ejecuta en el navegador del usuario en local. Al cerrar la ventana, los datos introducidos se pierden y no quedan registrados en ningún sitio.</p>
+</section>
+
+<div class="footer">
+  <p><strong>OptiFiscal v1.1 — Manual de usuario</strong></p>
+  <p style="margin-top: 6px;">Documento elaborado en mayo de 2026. Vigente para el ejercicio 2026.</p>
+  <p style="margin-top: 4px; font-size: 10.5px;">⚠ Esta herramienta es orientativa. La recomendación final debe ser refrendada por un profesional.</p>
+</div>
+
+</div>
+
+</body>
+</html>
